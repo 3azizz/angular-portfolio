@@ -7,8 +7,8 @@ import { Component } from '@angular/core';
 })
 export class SidebarComponent {
 
-   Aboutsection :string = '#about'
-  SkillsSection : string = '#skills'
-  experienceSection : string = '#experience'
-  contactsection : string = '#contact'
+  //  Aboutsection :string = '#about'
+  // SkillsSection : string = '#skills'
+  // experienceSection : string = '#experience'
+  // contactsection : string = '#contact'
 }

@@ -1,7 +1,30 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { AboutComponent } from './about/about.component';
+import { ContactComponent } from './contact/contact.component';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { GalleryComponent } from './gallery/gallery.component';
+import { WebComponent } from './web/web.component';
+import { MobileComponent } from './mobile/mobile.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {path:'', redirectTo:'home' ,pathMatch: 'full'},
+  {path:'home', component : HomeComponent , title: 'home page'},
+  {path:'about', component : AboutComponent , title: 'about page'},
+  {path:'contact', component : ContactComponent ,title: 'contact page'},
+  {path:'gallery', component : GalleryComponent, title: 'gallery page',
+    children:[
+      {path:'' , redirectTo: 'mobile' , pathMatch : 'full'},
+      {path : 'web', component : WebComponent , title : 'web development'},
+      {path : 'mobile', component : MobileComponent , title : 'mobile development'}
+    ]
+  },
+  {path:'**', component : NotFoundComponent}
+  
+
+
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

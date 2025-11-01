@@ -1,13 +1,85 @@
 
 
+<h3 *ngIf="children > 0 "> You have {{children}} children</h3>
 
- 
+<h4>this is a test for two way binding : hello iam {{username}} and
+     my  age is  : {{age}} years old and iam from {{userCountry}}</h4>
 
-  <!-- Main Content -->
-  <div class="content">
+ <div class="w-75 mx-auto">
+    <input type="text" 
+    [(ngModel)]="username"
+    [placeholder]="Nameplaceholder"
+    class="form-control m-5" 
+    name="" id=""
+    >
+
+    <h1>Your name is  : {{username}}</h1>
+    <input type="text" 
+    [(ngModel)]="age"
+    [placeholder]="ageplaceholder"
+    class="form-control m-5" 
+    name="" id="">
+
+    <h3 *ngIf="age > 0" class="ageline"> Your age is {{age}} </h3>
+
+    <input type="text" 
+    [(ngModel)]="userCountry"
+    
+    class="form-control m-5" 
+    name="" id="">
+
+    <h1>You are from : {{userCountry}}</h1>
+
+
+    <input type="text" 
+    [(ngModel)]="children"
+    [placeholder]="childrenPlaceholder"
+    class="form-control m-5" 
+    name="" id="">
+
+    <h3 *ngIf="children > 0 " class="childrenline"> You have {{children}} children</h3>
     
 
+    <div class="container">
+      <button class="btn btn-danger  w-50 " (click)="printInConsolefn()">Print in console</button>
 
+   </div>
 
     
-  </div>
+
+ </div>
+<span [ngSwitch]="username">
+   <p *ngSwitchCase="'aziz'">welcome azizzzz</p>
+   <p *ngSwitchCase="'ahmed'">welcome ahmed</p>
+   <p *ngSwitchCase="'noor'">welcome nooor </p>
+   <p *ngSwitchDefault="">welcome guest </p>
+   
+</span>
+
+<div class="container">
+
+
+   <table *ngIf="users.length >0 ; else emptyData" class="w-100 center">
+     <thead>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>city</th>
+        <th>Grade</th>
+     </thead>
+     <tbody>
+        <tr   *ngFor="let user of users">
+           <td>{{user.name}}</td>
+           <td>{{user.age}}</td>
+           <td>{{user.gender}}</td>
+           <td>{{user.city}}</td>
+           <td>{{user.grade}}</td>
+        </tr>
+     </tbody>
+   </table>
+
+   <ng-template #emptyData>
+
+      <div class="alert alert-warning">No users yet</div>
+   </ng-template>
+</div>
